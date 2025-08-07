@@ -123,6 +123,7 @@ def cmcSwaggerMap = [
 		"editor": "editor.yaml",
 		"group" : "group.yaml",
 		"ai" : "ai.yaml",
+		"cooking" : "cooking.yaml"
 ]
 
 cmcSwaggerMap.each { entry ->

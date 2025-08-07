@@ -132,6 +132,11 @@ security:
     # AI
     - /selectAIComment
 
+    # Cooking
+    - /selectCookingList
+    - /selectCookingDetail
+    - /createCookingRecipe
+
 openai:
   model: ${AI_MODEL}
   secret-key: ${AI_KEY}

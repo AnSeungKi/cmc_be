@@ -13,7 +13,8 @@ import lombok.Getter;
 @Getter
 public enum CommentTarget {
     REVIEW(0),
-    BATTLE(1);
+    BATTLE(1),
+    COOKING(2);
 
     private final int code;
 
@@ -59,5 +60,9 @@ public enum CommentTarget {
      */
     public boolean isBattle() {
         return this == BATTLE;
+    }
+
+    public boolean isCooking() {
+        return this == COOKING;
     }
 }

@@ -145,6 +145,60 @@ CREATE TABLE IF NOT EXISTS vote (
     CONSTRAINT fk_vote_user FOREIGN KEY (user_num) REFERENCES user(user_num) ON DELETE CASCADE
 );
 
+-- 레시피 테이블
+CREATE TABLE IF NOT EXISTS recipes (
+    recipes_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_num BIGINT NOT NULL,  -- 작성자 ID (users.user_num을 참조)
+    title VARCHAR(255) NOT NULL,
+    description VARCHAR(1000),
+    cooking_time INT,          -- 분 단위
+    servings INT,              -- 인분 수
+    thumbnail_url VARCHAR(500),
+    level INT, -- 난이도
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_recipes_user FOREIGN KEY (user_num) REFERENCES user(user_num) ON DELETE CASCADE
+);
+
+-- 조리 순서 테이블
+CREATE TABLE IF NOT EXISTS recipe_steps (
+    recipe_steps_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    recipes_id BIGINT NOT NULL,       -- recipes 테이블 참조
+    step_order INT NOT NULL,          -- 조리 순서
+    description VARCHAR(1000) NOT NULL,
+    image_url VARCHAR(500),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_steps_recipes FOREIGN KEY (recipes_id) REFERENCES recipes(recipes_id) ON DELETE CASCADE
+);
+
+-- 재료 테이블
+CREATE TABLE IF NOT EXISTS ingredients (
+    ingredients_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    recipes_id BIGINT NOT NULL,       -- recipes 테이블 참조
+    name VARCHAR(255) NOT NULL,       -- 재료명
+    amount VARCHAR(100),              -- 수량 (예: 1컵, 200g 등)
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_ingredients_recipes FOREIGN KEY (recipes_id) REFERENCES recipes(recipes_id) ON DELETE CASCADE
+);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 -- review_like 테이블의 user_num, review_id 복합 인덱스
 SELECT COUNT(1) INTO @idxExists FROM information_schema.statistics
 WHERE table_schema = DATABASE() AND table_name = 'review_like' AND index_name = 'idx_review_like';

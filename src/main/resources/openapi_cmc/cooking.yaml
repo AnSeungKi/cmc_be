@@ -1,0 +1,109 @@
+openapi: 3.0.0
+info:
+  title: Cooking api
+  description: Cmc Cooking api
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080
+
+tags:
+  - name: cooking-controller
+    description: Cooking api controller
+
+paths:
+  /selectCookingDetail:
+    get:
+      tags:
+        - cooking-controller
+      summary: 레시피 단건 조회
+      description: 레시피 단건 조회
+      operationId: selectCookingDetail
+      parameters:
+        - name: receipeId
+          in: query
+          description: 레시피 id
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: "./dto/cooking/CookingDTO.yaml#/components/schemas/SelectCookingDetailResDTO"
+
+        '400':
+          description: Invalid status value
+
+  /selectCookingList:
+    get:
+      tags:
+        - cooking-controller
+      summary: 레시피 리스트 조회
+      description: 레시피 리스트 조회
+      operationId: selectCookingList
+      parameters:
+        - name: condition
+          in: query
+          description: 조회 조건(0:최신순, 1:최신순,레벨순)
+          required: true
+          schema:
+            default: 0
+            type: integer
+        - name: page
+          in: query
+          description: 페이지 번호
+          required: true
+          schema:
+            default: 0
+            type: integer
+        - name: size
+          in: query
+          description: 페이지 사이즈
+          required: true
+          schema:
+            default: 10
+            type: integer
+        - name: keyword
+          in: query
+          description: 검색어
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: "./dto/cooking/CookingDTO.yaml#/components/schemas/SelectCookingListResDTO"
+        '400':
+          description: Invalid status value
+
+  /createCookingRecipe:
+    post:
+      tags:
+        - cooking-controller
+      summary: "레시피 생성"
+      operationId: "createCookingRecipe"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "./dto/cooking/CookingDTO.yaml#/components/schemas/CreateCookingRecipeReqDTO"
+      responses:
+        "200":
+          description: "성공"
+          content:
+            application/json:
+              schema:
+                $ref: "./dto/cooking/CookingDTO.yaml#/components/schemas/CreateCookingResDTO"
+        "400":
+          description: "배틀 생성 실패"
+
+
+
